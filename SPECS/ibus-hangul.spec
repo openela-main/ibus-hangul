@@ -3,7 +3,7 @@
 
 Name:       ibus-hangul
 Version:    1.5.4
-Release:    7%{?dist}
+Release:    9%{?dist}
 Summary:    The Hangul engine for IBus input platform
 License:    GPLv2+
 URL:        https://github.com/libhangul/ibus-hangul
@@ -11,6 +11,8 @@ Source0:    https://github.com/libhangul/ibus-hangul/releases/download/%{version
 
 # not upstreamed patches
 Patch1:     ibus-hangul-setup-abspath.patch
+
+Patch2:     ibus-hangul-sync-process-key.patch
 
 BuildRequires:  gettext-devel, automake, libtool
 BuildRequires:  intltool
@@ -44,6 +46,7 @@ the functionality of the installed %{name} package.
 %prep
 %setup -q
 %patch1 -p1 -b .setup-abspath
+%patch2 -p1 -b .sync
 
 %build
 ./autogen.sh
@@ -91,6 +94,14 @@ make check \
 %{_datadir}/installed-tests/ibus-hangul
 
 %changelog
+* Thu Nov 23 2023 Peng Wu <pwu@redhat.com> - 1.5.4-9
+- Fix CI tests
+- Resolves: RHEL-14878
+
+* Thu Nov 16 2023 Peng Wu <pwu@redhat.com> - 1.5.4-8
+- Add ibus-hangul-sync-process-key.patch
+- Resolves: RHEL-14878
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.5.4-7
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
